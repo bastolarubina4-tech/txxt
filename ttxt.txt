@@ -1,0 +1,32 @@
+Here is a tailored list of UI and styling tips designed specifically for 365D — The Better Me Project, aligning with its calm, private, and consistency-focused design philosophy:
+
+Color & Surface System
+
+• Use soft, organic tones: Pair an off-white or warm stone background (#F8F9F7) in light mode—and deep charcoal (#121413) in dark mode—with muted sage green or slate blue accents rather than bright neon colors.
+• Rely on tonal elevation instead of shadows: Use Material 3 surface container tokens (surfaceContainerLow, surfaceContainer) to separate cards from the background cleanly without harsh drop shadows.
+• Give rest days a peaceful color: Style marked rest days in a calm, muted blue or warm taupe so recovery feels intentional rather than looking like an incomplete gray box.
+
+Layout & Spacing
+
+• Follow an 8dp spacing grid: Use consistent 16.dp screen margins, 12.dp vertical gaps between cards, and 16.dp internal card padding for a balanced, uncluttered layout.
+• Standardize corner radii: Apply 16.dp or 20.dp rounded corners to all dashboard cards and 12.dp to smaller inner elements like icon badges and buttons.
+• Use a Bento-style grid for analytics: Group top-level stats (like Active Minutes and 365D Consistency) into compact side-by-side summary cards above detailed charts.
+
+Typography & Numbers
+
+• Pair clear headings with readable body text: Use a clean sans-serif font (like Inter, Plus Jakarta Sans, or Material 3's default Roboto) with clear weight contrast (SemiBold for card titles, Regular for reflection notes).
+• Enable tabular numbers (tnum): Apply fontFeatureSettings = "tnum" to day counters (Day 45/365), activity durations, and percentages so digits stay aligned and never jump when values update.
+• Keep labels concise: Use short, action-oriented labels (Walking, Sleep Routine, Rest Day) with subtle labelMedium category headers.
+
+Data Visualization & Analytics
+
+• Use rounded chart geometry: Give bar charts rounded top caps (8.dp), progress bars full pill shapes (CircleShape), and activity heatmaps soft rounded squares (6.dp–8.dp).
+• Show intensity through opacity: In your 30-day or 365-day calendar grid, represent daily effort using 3–4 gentle opacity steps of your primary accent color rather than harsh red/green pass-fail colors.
+• Design thoughtful empty states: Display calm, encouraging messages with subtle monochrome icons on Day 1 or when no reflection notes exist yet, avoiding stark 0% metrics.
+
+Micro-Interactions & Polish
+
+• Add subtle haptic feedback: Trigger light haptic ticks (HapticFeedbackType.TextHandleMove) when checking off daily habits or toggling a rest day.
+• Animate state transitions smoothly: Use animateColorAsState and animateFloatAsState for progress bars, habit check-ins, and timeframe toggles (7D / 30D / 365D).
+• Support edge-to-edge display: Enable enableEdgeToEdge() in your Android MainActivity so your top app bar and bottom navigation bar blend seamlessly with the system status and gesture bars.
+If you'd like, I can turn these styling rules into a ready-to-paste Theme.kt and Color.kt file for your native/android-kotlin branch.
