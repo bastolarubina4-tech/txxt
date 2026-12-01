@@ -1,0 +1,25 @@
+To add professional analytics to your Kotlin + Jetpack Compose app without losing your calm, privacy-first philosophy, build an Insights / Analytics section powered directly by SQL queries on your existing Room database.
+
+1. Choose Metrics That Fit "Consistency Over Streaks"
+
+Avoid aggressive red "missed day" warnings and focus on supportive, trend-based metrics:
+• 365-Day Consistency Rate: Percentage of active + intentional rest days out of total elapsed days ((Active Days + Rest Days) / Total Days).
+• Weekly / Monthly Active Minutes: Total duration logged from your activity log, compared gently against the previous 7 or 30 days.
+• Habit Balance Breakdown: Completion rate per habit over the last 30 days (e.g., Walking: 82%, Sleep Routine: 70%) to show which habits stick naturally and which need adjustment.
+• Rest Day Rhythm: Average rest days per week (e.g., 1.5 rest days/week), validating recovery as part of the routine.
+
+2. Add Clean, Lightweight Visualizations in Compose
+
+You do not need heavy third-party charting bloat—either use a lightweight Compose chart library like Vico (com.patrykandpatrick.vico) or draw crisp custom visuals using Jetpack Compose Canvas:
+• KPI Bento Grid (Top Row): Place 2–3 compact summary cards side-by-side (Row with weight(1f)) showing big tabular numbers (fontFeatureSettings = "tnum"), a short label, and a subtle trend pill (e.g., +15 mins vs last week).
+• 30-Day Consistency Heatmap: A grid of rounded squares (8.dp corner radius) where color opacity scales with daily habit completion, plus a distinct soft slate/blue tint for marked rest days.
+• 7-Day Activity Bar Chart: Rounded vertical bars (RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)) showing daily active minutes with subtle horizontal gridlines and interactive tap-to-inspect tooltips.
+• Habit Completion Progress Bars: Horizontal pill-shaped progress bars (height(10.dp), CircleShape) next to each habit name showing its 30-day completion percentage.
+
+3. Structure the Room Queries & UI State Cleanly
+
+Keep calculations out of your Composable UI so scrolling stays smooth:
+• Write aggregate @Query methods in your Room DAO: Query counts, sums of activity duration grouped by date, and habit check-in counts directly in SQLite, returning Flow<AnalyticsSummary>.
+• Add a Timeframe Switcher: Put a Material 3 SingleChoiceSegmentedButtonRow at the top of the screen (7D, 30D, 365D) so users can toggle time ranges smoothly with animated transitions (animateFloatAsState on chart bars).
+• Design Empty & Early-Day States: On Day 1–3, display a clean, encouraging placeholder card ("Keep checking in—your weekly trends will appear after 3 days of logs") instead of empty 0% charts.
+If you share your Room Entity/DAO files (or the link to your native/android-kotlin branch files), I can write the exact Room SQL queries and a complete Jetpack Compose Analytics screen tailored to your database schema.
